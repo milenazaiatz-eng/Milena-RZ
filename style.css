@@ -1,0 +1,368 @@
+/* ========================================
+   VARIÁVEIS GLOBAIS (MODO CLARO)
+   ======================================== */
+:root {
+    /* CORES */
+    --cor-primaria: #183C63;
+    --cor-secundaria: #2a5f8a;
+    --cor-fundo: #f4f7fc;
+    --cor-texto: #183C63;
+    --cor-contraste: #FFFFFF;
+    --cor-card-fundo: #FFFFFF;
+    --cor-card-borda: #183C63;
+    --cor-fonte-fundo: #f0f4f9;
+    --cor-fonte-texto: #555555;
+    --cor-botao-fundo: #183C63;
+    --cor-botao-texto: #FFFFFF;
+    --cor-botao-hover: #2a5f8a;
+    --cor-rodape-borda: #ddd;
+    --cor-btn-tema-fundo: #183C63;
+    --cor-btn-tema-texto: #FFFFFF;
+
+    /* FONTE */
+    --fonte-texto: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ========================================
+   TRANSIÇÃO GLOBAL (EFEITO SUAVE)
+   ======================================== */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ========================================
+   MODO ESCURO (SOBRESCREVE VARIÁVEIS)
+   ======================================== */
+body.tema-escuro {
+    --cor-primaria: #16213e;
+    --cor-secundaria: #a8d8ea;
+    --cor-fundo: #1a1a2e;
+    --cor-texto: #e0e0e0;
+    --cor-contraste: #a8d8ea;
+    --cor-card-fundo: #16213e;
+    --cor-card-borda: #333;
+    --cor-fonte-fundo: #1e2a4a;
+    --cor-fonte-texto: #f5a623;
+    --cor-botao-fundo: #0f3460;
+    --cor-botao-texto: #FFFFFF;
+    --cor-botao-hover: #533483;
+    --cor-rodape-borda: #333;
+    --cor-btn-tema-fundo: #0f3460;
+    --cor-btn-tema-texto: #FFFFFF;
+}
+
+/* ========================================
+   ESTILO ESPECÍFICO DO BOTÃO NO MODO ESCURO
+   ======================================== */
+body.tema-escuro .btn-tema-escuro {
+    background-color: var(--cor-secundaria);
+    color: #1a1a2e;
+}
+
+body.tema-escuro .btn-tema-escuro:hover {
+    background-color: #ffd700;
+    transform: scale(1.1);
+}
+
+/* ========================================
+   RESET BÁSICO
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+   ======================================== */
+body {
+    font-family: var(--fonte-texto);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    padding: 20px;
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+/* ========================================
+   CABEÇALHO
+   ======================================== */
+header {
+    background-color: var(--cor-primaria);
+    color: var(--cor-contraste);
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* ========================================
+   MAIN - CONTAINER FLEX
+   ======================================== */
+main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   ARTICLE - CARD (ITEM FLEX) COM SOMBRA
+   ======================================== */
+article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: flex-start;
+
+    flex: 1 1 25%;
+    max-width: 300px;
+    min-width: 250px;
+
+    background-color: var(--cor-card-fundo);
+    border-radius: 16px;
+    padding: 25px;
+    gap: 16px;
+
+    /* Sombra suave para dar profundidade */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+
+    transition: transform 0.2s, box-shadow 0.3s, background-color 0.3s;
+}
+
+article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+article img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--cor-primaria);
+    flex-shrink: 0;
+}
+
+/* ========================================
+   CONTEÚDO DO POST
+   ======================================== */
+article div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+article h2 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    color: var(--cor-texto);
+}
+
+.artigo-autor {
+    font-weight: bold;
+    color: var(--cor-primaria);
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+body.tema-escuro .artigo-autor {
+    color: var(--cor-secundaria);
+}
+
+article p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    text-align: left;
+    padding: 0 5px;
+    width: 100%;
+    color: var(--cor-texto);
+}
+
+/* ========================================
+   FONTE DA PESQUISA (COM LINK)
+   ======================================== */
+.artigo-fonte {
+    font-size: 0.85rem;
+    color: var(--cor-fonte-texto);
+    margin-bottom: 15px;
+    text-align: left;
+    padding: 8px 12px;
+    border-left: 3px solid var(--cor-primaria);
+    background-color: var(--cor-fonte-fundo);
+    border-radius: 6px;
+    transition: background 0.3s, border-color 0.3s;
+    width: 100%;
+}
+
+.artigo-fonte a {
+    color: var(--cor-primaria);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s, text-decoration 0.3s;
+}
+
+.artigo-fonte a:hover {
+    color: var(--cor-secundaria);
+    text-decoration: underline;
+}
+
+body.tema-escuro .artigo-fonte a {
+    color: var(--cor-secundaria);
+}
+
+body.tema-escuro .artigo-fonte a:hover {
+    color: #ffd700;
+}
+
+/* ========================================
+   BOTÕES DE INTERAÇÃO
+   ======================================== */
+.botoes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 5px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.botoes button {
+    background-color: var(--cor-botao-fundo);
+    color: var(--cor-botao-texto);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.botoes button:hover {
+    background-color: var(--cor-botao-hover);
+    transform: scale(1.05);
+}
+
+.botoes button span {
+    font-weight: bold;
+    margin: 0 4px;
+}
+
+/* ========================================
+   BOTÃO MODO ESCURO (FIXO)
+   ======================================== */
+.btn-tema-escuro {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    font-size: 32px;
+    padding: 12px;
+    background-color: var(--cor-btn-tema-fundo);
+    color: var(--cor-btn-tema-texto);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s, transform 0.2s, color 0.3s;
+    z-index: 999;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-tema-escuro:hover {
+    transform: scale(1.1);
+    background-color: var(--cor-secundaria);
+}
+
+/* ========================================
+   RODAPÉ
+   ======================================== */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    font-size: 0.95rem;
+    opacity: 0.7;
+    border-top: 1px solid var(--cor-rodape-borda);
+    color: var(--cor-texto);
+}
+
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+
+/* Telas médias - 2 cards por linha */
+@media (max-width: 850px) {
+    article {
+        flex: 1 1 40%;
+        max-width: 350px;
+        min-width: 200px;
+    }
+}
+
+/* Telas pequenas - 1 card por linha */
+@media (max-width: 550px) {
+    body {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    article {
+        flex: 1 1 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .botoes {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-tema-escuro {
+        bottom: 15px;
+        right: 15px;
+        font-size: 24px;
+        width: 50px;
+        height: 50px;
+        padding: 10px;
+    }
+
+    article p {
+        font-size: 0.95rem;
+    }
+
+    .artigo-fonte {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+    }
+}
